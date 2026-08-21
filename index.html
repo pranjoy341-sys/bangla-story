@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GalpoGhor - Admin Panel</title>
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.0"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Dashboard Section (Opened directly now) -->
+        <div id="dashboard-section" class="glass-box">
+            <div class="header">
+                <h2>GalpoGhor Admin</h2>
+                <p>Welcome back! No login required (Local Mode)</p>
+            </div>
+
+            <div class="tab-menu">
+                <button onclick="showTab('stories')">Add Story</button>
+                <button onclick="showTab('settings')">App Settings (Ads/API)</button>
+            </div>
+
+            <!-- Add Story Tab -->
+            <div id="stories-tab" class="tab-content">
+                <div class="input-group">
+                    <label>Story Image</label>
+                    <input type="file" id="story-image" accept="image/*">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="story-title" placeholder="Enter Story Title">
+                </div>
+                <div class="input-group">
+                    <textarea id="story-content" placeholder="Write Story Content..." rows="6"></textarea>
+                </div>
+                <button id="save-btn" onclick="saveStory()">Publish Story</button>
+            </div>
+
+            <!-- App Settings Tab -->
+            <div id="settings-tab" class="tab-content" style="display: none;">
+                <h3>Manage Ads & API Keys</h3>
+                <div class="input-group">
+                    <label>AdMob App ID</label>
+                    <input type="text" id="ad-app-id" placeholder="ca-app-pub-xxx">
+                </div>
+                <div class="input-group">
+                    <label>Banner Ad Unit ID</label>
+                    <input type="text" id="ad-banner-id" placeholder="ca-app-pub-xxx/yyy">
+                </div>
+                <div class="input-group">
+                    <label>Interstitial Ad Unit ID</label>
+                    <input type="text" id="ad-interstitial-id" placeholder="ca-app-pub-xxx/zzz">
+                </div>
+                <button onclick="saveSettings()">Save Settings</button>
+            </div>
+
+            <div id="status-msg"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
